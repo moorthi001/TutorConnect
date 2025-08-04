@@ -1,6 +1,6 @@
-import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 interface SubjectCardProps {
   title: string;
@@ -12,7 +12,7 @@ interface SubjectCardProps {
 const SubjectCard: React.FC<SubjectCardProps> = ({ title, tutorCount, icon, onPress }) => {
   return (
     <TouchableOpacity 
-      className="bg-white rounded-lg p-4 shadow-sm border border-gray-200 items-center justify-center flex-1 mx-1"
+      className="bg-white mb-2 rounded-lg p-4 shadow-sm border border-gray-200 items-center justify-center flex-1 mx-1"
       onPress={onPress}
     >
       <View className="w-12 h-12 bg-gray-100 rounded-full items-center justify-center mb-3">

@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
-import { useLocalSearchParams } from 'expo-router';
-import { usePathname } from 'expo-router';
+import { useLocalSearchParams, usePathname, useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 export default function SearchSection({ showSubject = true, showLocation = true, onSearch }
     : { showSubject?: boolean, showLocation?: boolean, onSearch?: (params: { subject: string, location: string }) => void }) {
@@ -56,8 +54,8 @@ export default function SearchSection({ showSubject = true, showLocation = true,
             <View className="space-y-4">
                 {/* Subject Input */}
                 {showSubject && (
-                    <View className="relative">
-                        <View className="absolute left-3 top-4 z-10">
+                    <View className="relative mb-4">
+                        <View className="absolute left-3 top-4 z-10 m">
                             <Ionicons name="search" size={20} color="#9ca3af" />
                         </View>
                         <TextInput
@@ -72,7 +70,7 @@ export default function SearchSection({ showSubject = true, showLocation = true,
 
                 {/* Location Input */}
                 {showLocation && (
-                    <View className="relative">
+                    <View className="relative mb-4">
                         <View className="absolute left-3 top-4 z-10">
                             <Ionicons name="location" size={20} color="#9ca3af" />
                         </View>

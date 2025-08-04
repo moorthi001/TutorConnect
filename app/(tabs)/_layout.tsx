@@ -1,8 +1,8 @@
-import { Tabs } from "expo-router";
-import TabIcon from "../../components/tabs/TabIcon";
 import Feather from '@expo/vector-icons/Feather';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import SimpleLineIcons from '@expo/vector-icons/SimpleLineIcons';
+import { Tabs } from "expo-router";
+import TabIcon from "../../components/tabs/TabIcon";
 
 
 export default function TabLayout() {
@@ -11,8 +11,8 @@ export default function TabLayout() {
       screenOptions={{
         tabBarStyle: {
           borderRadius: 0,
-          marginHorizontal: 0,
-          marginBottom: 0 ,
+          marginHorizontal: 10,
+          marginBottom: 40 ,
           position: 'absolute',
           height: 52,
           overflow: 'hidden',

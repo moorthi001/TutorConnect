@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
 import AuthModal from './AuthModal';
 
 export default function Header() {
@@ -16,7 +16,7 @@ export default function Header() {
 
   return (
     <>
-      <View className="flex-row items-center justify-between px-6 py-4 bg-white border-b border-gray-200">
+      <View className="flex-row items-center justify-between px-6 py-4 mt-12 bg-white border-b border-gray-200">
         <View className="flex-row items-center">
           <Ionicons name="school" size={28} color="#1f2937" />
           <Text className="text-xl font-bold text-gray-800 ml-2">TutorConnect</Text>

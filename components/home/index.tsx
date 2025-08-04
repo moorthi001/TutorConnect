@@ -1,18 +1,17 @@
+import { useFocusEffect } from '@react-navigation/native';
 import React, { useState } from 'react';
 import {
-  View,
-  ScrollView,
   SafeAreaView,
+  ScrollView,
   StatusBar,
+  View,
 } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
 
-import Header from '../common/Header';
-import TitleSection from './TitleSection';
-import SearchSection from './SearchSection';
-import PopularSubjects from './PopularSubjects';
-import FeaturedTutors from './FeaturedTutors';
 import { useRouter } from 'expo-router';
+import FeaturedTutors from './FeaturedTutors';
+import PopularSubjects from './PopularSubjects';
+import SearchSection from './SearchSection';
+import TitleSection from './TitleSection';
 
 export default function HomeComponent() {
   const router = useRouter();
@@ -32,10 +31,10 @@ export default function HomeComponent() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-gray-50 w-full" key={refreshKey}>
+    <SafeAreaView className="flex-1 bg-gray-50 w-full mt-12" key={refreshKey}>
       <StatusBar barStyle="dark-content" />
       
-      <Header />
+      {/* <Header /> */}
 
       <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
         <View className="px-6 py-8 pb-20">

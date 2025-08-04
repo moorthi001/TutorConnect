@@ -1,6 +1,5 @@
-import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 export default function TitleSection() {
 
@@ -16,13 +15,13 @@ export default function TitleSection() {
 
       {/* Main Action Buttons */}
       <View className="w-full space-y-4">
-        <TouchableOpacity className="bg-primary py-4 rounded-lg w-full" onPress={() => router.push('/student/registration')}>
+        <TouchableOpacity className="bg-primary py-4 rounded-lg w-full mb-4" onPress={() => router.push('/student/registration')}>
           <Text className="text-white text-center font-semibold text-lg">
             Find a Tutor
           </Text>
         </TouchableOpacity>
         
-        <TouchableOpacity className="border-2 border-gray-300 py-4 rounded-lg w-full">
+        <TouchableOpacity className="mb-4 border-2 border-gray-300 py-4 rounded-lg w-full">
           <Text className="text-gray-700 text-center font-semibold text-lg">
             Become a Tutor
           </Text>

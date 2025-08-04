@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import { PickerIOS } from '@react-native-picker/picker';
+import { useState } from 'react';
 import {
-  View,
+  Alert,
+  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
-  ScrollView,
-  Alert,
+  View,
 } from 'react-native';
-import { Picker } from '@react-native-picker/picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface FormData {
@@ -125,12 +125,38 @@ export default function StudentRegistration() {
 
   return (
     <SafeAreaView className="flex-1 bg-white w-full">
-    <ScrollView className="flex-1 bg-white">
-      <View className="px-6 py-8">
+    <ScrollView className="flex-1 bg-white w-full">
+      <View className="bg-white p-6  border border-gray-200 z-index-0">
         {/* Header */}
         <Text className="text-2xl font-bold text-gray-800 mb-6">
           Student Registration
         </Text>
+
+          {/* Subjects of Interest */}
+        <View className="flex-1 mb-4">
+            <Text className="text-sm font-medium text-gray-700 mb-2">
+              Subjects of Interest
+            </Text>
+            <View className="bd-lg">
+              <PickerIOS
+                selectedValue={formData.subjectsOfInterest}
+                onValueChange={(value) => handleInputChange('subjectsOfInterest', value)}
+              >
+                {subjectOptions.map((option) => (
+                  <PickerIOS.Item
+                    key={option.value}
+                    label={option.label}
+                    value={option.value}
+                  />
+                ))}
+              </PickerIOS>
+            </View>
+            {errors.subjectsOfInterest && (
+              <Text className="text-red-500 text-xs mt-1">{errors.subjectsOfInterest}</Text>
+            )}
+          </View>  
+
+
 
         {/* First Name */}
         <View className="mb-4">
@@ -213,7 +239,7 @@ export default function StudentRegistration() {
               Grade Level
             </Text>
             <View className="bg-white border border-gray-200 rounded-lg">
-              <Picker
+              {/* <Picker
                 selectedValue={formData.gradeLevel}
                 onValueChange={(value: string) => handleInputChange('gradeLevel', value)}
                 style={{ height: 50 }}
@@ -226,38 +252,14 @@ export default function StudentRegistration() {
                     value={option.value}
                   />
                 ))}
-              </Picker>
+              </Picker> */}
             </View>
             {errors.gradeLevel && (
               <Text className="text-red-500 text-xs mt-1">{errors.gradeLevel}</Text>
             )}
           </View>
 
-          {/* Subjects of Interest */}
-          <View className="flex-1 mb-4">
-            <Text className="text-sm font-medium text-gray-700 mb-2">
-              Subjects of Interest
-            </Text>
-            <View className="bg-white border border-gray-200 rounded-lg">
-              <Picker
-                selectedValue={formData.subjectsOfInterest}
-                onValueChange={(value: string) => handleInputChange('subjectsOfInterest', value)}
-                style={{ height: 50 }}
-                className="outline-primary"
-              >
-                {subjectOptions.map((option) => (
-                  <Picker.Item
-                    key={option.value}
-                    label={option.label}
-                    value={option.value}
-                  />
-                ))}
-              </Picker>
-            </View>
-            {errors.subjectsOfInterest && (
-              <Text className="text-red-500 text-xs mt-1">{errors.subjectsOfInterest}</Text>
-            )}
-          </View>
+        
 
         {/* Learning Goals */}
         <View className="mb-6">
